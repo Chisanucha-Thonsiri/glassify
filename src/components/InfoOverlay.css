@@ -16,8 +16,8 @@
   max-width: 560px;
   height: 86vh;
   max-height: 86dvh;
-  background-color: var(--bg-highlight, #13151F);
-  color: var(--text-color, #F8F9FA);
+  background-color: var(--bg-highlight, #13151f);
+  color: var(--text-color, #f8f9fa);
   border: 2px solid rgba(0, 210, 255, 0.45);
   border-bottom: none;
   border-radius: 24px 24px 0 0;
@@ -33,7 +33,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 18px 22px 16px 22px;
-  background-color: var(--bg-highlight, #13151F);
+  background-color: var(--bg-highlight, #13151f);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   flex-shrink: 0;
   gap: 12px;
@@ -57,23 +57,26 @@
 .ov-subtitle {
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--accent-yellow, #00D2FF);
+  color: var(--accent-yellow, #00d2ff);
 }
 
 .ov-close {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: var(--bg-main, #1E2233);
+  background-color: var(--bg-main, #1e2233);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--text-color, #F8F9FA);
+  color: var(--text-color, #f8f9fa);
   font-size: 1.05rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .ov-close:hover {
@@ -113,7 +116,7 @@
   height: 120px;
   border-radius: 16px;
   object-fit: cover;
-  background-color: var(--bg-main, #1E2233);
+  background-color: var(--bg-main, #1e2233);
   border: 1.5px solid rgba(0, 210, 255, 0.4);
   flex-shrink: 0;
 }
@@ -134,7 +137,7 @@
   border-radius: 999px;
   background-color: rgba(0, 210, 255, 0.12);
   border: 1px solid rgba(0, 210, 255, 0.35);
-  color: var(--accent-yellow, #00D2FF);
+  color: var(--accent-yellow, #00d2ff);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -168,7 +171,7 @@
 }
 
 .ov-label-icon {
-  color: var(--accent-yellow, #00D2FF);
+  color: var(--accent-yellow, #00d2ff);
   font-size: 0.9rem;
 }
 
@@ -198,7 +201,7 @@
 }
 
 .ov-step-index {
-  color: var(--accent-yellow, #00D2FF);
+  color: var(--accent-yellow, #00d2ff);
   font-weight: 700;
   min-width: 18px;
 }
@@ -226,7 +229,7 @@
 }
 
 .ov-em-accent {
-  color: var(--accent-yellow, #00D2FF);
+  color: var(--accent-yellow, #00d2ff);
   font-weight: 600;
 }
 
@@ -243,8 +246,12 @@
 }
 
 @keyframes ovFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes ovRise {
