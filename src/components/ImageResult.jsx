@@ -104,12 +104,6 @@ function ImageResult({imgSrc, session, drawModeFrame}){
             let cy = output[1 * num_boxes + i];
             let w = output[2 * num_boxes + i];
             let h = output[3 * num_boxes + i];
-
-            //let x_min = (cx - w / 2) * scaleX;
-            //let y_min = (cy - h / 2) * scaleY;
-            //let box_w = w * scaleX;
-            //let box_h = h * scaleY;
-            //--new pre processing (Letter boxing)
             let x_minRaw = ((cx - w / 2) - padX) / scale;
             let y_minRaw = ((cy - h / 2) - padY) / scale;
             let box_wRaw = w / scale;

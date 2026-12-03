@@ -81,7 +81,7 @@ const toggleCamera = () => {
             return;
         }
     const image = realtimeRef.current;
-    if (image.videoWidth === 0 || image.videoHeight === 0) { //<-Checking when switching camera mode (ประมาณว่าเปลี่ยนแล้ววิดีโอไม่โหลดทันที)
+    if (image.videoWidth === 0 || image.videoHeight === 0) { 
             requestAnimationFrame(processImage);
             return;
         }
@@ -93,9 +93,6 @@ const toggleCamera = () => {
     aiCanvas.width = 640;
     aiCanvas.height = 640;
     const aiCtx = aiCanvas.getContext("2d");
-    //ctx.drawImage(image, 0, 0, 640, 640);
-    //aiCtx.drawImage(image, 0, 0, 640, 640);
-    //--- Implement new pre processing -> Letter Boxing
     const targetSize = 640;
     const scale = Math.min(targetSize / image.videoWidth, targetSize / image.videoHeight);
     const newW = image.videoWidth * scale;
@@ -122,12 +119,12 @@ const toggleCamera = () => {
     const tensor = new ort.Tensor('float32', float32Data, [1, 3, 640, 640]);
     
     
-        const feeds = {images: tensor}; //Note: YoloV8 รับข้อมูลผ่าน images เราจึงแปะ tensor เข้าไป
+        const feeds = {images: tensor};
         const results = await session.run(feeds);
-        const outputName = session.outputNames[0];
-        const output = results[outputName].data;
 
 
+      const outputName = session.outputNames[0];
+      const output = results[outputName].data;
       const dims = results[outputName].dims; 
       const num_classes = dims[1] - 4; 
       const num_boxes = dims[2];
@@ -146,7 +143,7 @@ const toggleCamera = () => {
             }
         }
 
-        if (max_prob > 0.563) {
+        if (max_prob > bestConf) {
             let cx = output[0 * num_boxes + i];
             let cy = output[1 * num_boxes + i];
             let w = output[2 * num_boxes + i];
@@ -158,6 +155,7 @@ const toggleCamera = () => {
 
             const displayRatioX = image.clientWidth / image.videoWidth;
             const displayRatioY = image.clientHeight / image.videoHeight;
+
             
             let x_min = x_minRaw * displayRatioX;
             let y_min = y_minRaw * displayRatioY;

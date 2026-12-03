@@ -5,8 +5,6 @@ import { useRef, useState } from 'react';
 import '../App.css'
 function DetectionFrame({det, drawModeFrame, onOpenOverlay}){
     const [showOverlay, setOverlay] = useState(null);
-
-    
     const centerX = det.x_min + (det.w / 2);
     const centerY = det.y_min + (det.h / 2);
     const classId = det.class_id;
