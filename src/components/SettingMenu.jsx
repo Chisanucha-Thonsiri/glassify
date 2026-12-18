@@ -1,11 +1,10 @@
-import { useRef, useState, useEffect } from "react";
+import { useState } from "react";
 import "../App.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faGear,
   faObjectGroup,
-  faMagnifyingGlass,
-  faStopwatch,
+  faMagnifyingGlass
 } from "@fortawesome/free-solid-svg-icons";
 
 function SettingMenu({ drawModeFrame, setDrawModeFrame }) {

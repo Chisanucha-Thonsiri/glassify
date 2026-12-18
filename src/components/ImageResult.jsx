@@ -6,7 +6,6 @@ import "../App.css";
 
 function ImageResult({ imgSrc, session, drawModeFrame }) {
   const imageRef = useRef(null);
-  const canvasRef = useRef(null);
   const [detResult, setDetResult] = useState([]);
 
   const [activeOverlay, setActiveOverlay] = useState(null);
@@ -24,21 +23,10 @@ function ImageResult({ imgSrc, session, drawModeFrame }) {
 
     const image = imageRef.current;
     if (!image.naturalWidth || !image.naturalHeight) return;
-    /*const canvas = canvasRef.current;
-
-    //const ctx = canvas.getContext("2d");
-    //Note: This is canvas for og size image
-    canvas.width = image.width;
-    canvas.height = image.height;*/
-
-    //Note: This id canvas for 640 * 640 but invisible. Used to feed into model
     const aiCanvas = document.createElement("canvas");
     aiCanvas.width = 640;
     aiCanvas.height = 640;
     const aiCtx = aiCanvas.getContext("2d");
-    //ctx.drawImage(image, 0, 0, 640, 640);
-    //aiCtx.drawImage(image, 0, 0, 640, 640);
-    //--- Implement new pre processing -> Letter Boxing
     const targetSize = 640;
     const scale = Math.min(
       targetSize / image.naturalWidth,
@@ -52,8 +40,6 @@ function ImageResult({ imgSrc, session, drawModeFrame }) {
     aiCtx.fillRect(0, 0, targetSize, targetSize);
     aiCtx.drawImage(image, padX, padY, newW, newH);
 
-    //Note: This section is for normalization (Reminder: Attention needed) <!>
-
     const imagePixelData = aiCtx.getImageData(0, 0, 640, 640).data;
     const float32Data = new Float32Array(3 * 640 * 640);
 
@@ -66,21 +52,10 @@ function ImageResult({ imgSrc, session, drawModeFrame }) {
     const tensor = new ort.Tensor("float32", float32Data, [1, 3, 640, 640]);
 
     try {
-      const feeds = { images: tensor }; //Note: YoloV8 รับข้อมูลผ่าน images เราจึงแปะ tensor เข้าไป
+      const feeds = { images: tensor };
       const results = await session.run(feeds);
       const outputName = session.outputNames[0];
       const output = results[outputName].data;
-      //console.log("feed success");
-      /* const displayCtx = canvas.getContext('2d');
-      displayCtx.clearRect(0, 0, canvas.width, canvas.height); 
-      displayCtx.strokeStyle = "#00FF00"; 
-      displayCtx.lineWidth = 3;
-      displayCtx.font = "18px Arial";
-      displayCtx.fillStyle = "#00FF00";*/
-
-      const scaleX = image.width / 640;
-      const scaleY = image.height / 640;
-
       const dims = results[outputName].dims;
       const num_classes = dims[1] - 4;
       const num_boxes = dims[2];
@@ -128,18 +103,10 @@ function ImageResult({ imgSrc, session, drawModeFrame }) {
             prob: max_prob,
             class_id: class_id,
           });
-
-          //displayCtx.strokeRect(x_min, y_min, box_w, box_h);
-          //displayCtx.fillText(`Class ${class_id} (${(max_prob * 100).toFixed(1)}%)`, x_min, y_min - 5);
         }
       }
       const finalDetections = nms(rawDetections, 0.45);
       setDetResult(finalDetections);
-      //Old Canvas Method (for emergency)
-      /*finalDetections.forEach(det => {
-          displayCtx.strokeRect(det.x_min, det.y_min, det.w, det.h);
-          displayCtx.fillText(`Class ${det.class_id} (${(det.prob * 100).toFixed(1)}%)`, det.x_min, det.y_min - 5);
-      });*/
     } catch (error) {
       console.error(error);
     }
@@ -168,16 +135,6 @@ function ImageResult({ imgSrc, session, drawModeFrame }) {
               className="responsive-result-img"
               onLoad={processImage}
             />
-
-            {/*<canvas 
-                        ref={canvasRef} 
-                        style={{ 
-                            position: 'absolute', 
-                            top: 0, 
-                            left: 0 
-                        }} 
-                    /> */}
-
             {detResult.map((det, index) => (
               <DetectionFrame
                 key={index}
@@ -207,7 +164,6 @@ function calIOU(box1, box2) {
   const yB = Math.min(box1.y_max, box2.y_max);
 
   const intersect = Math.max(0, xB - xA) * Math.max(0, yB - yA);
-  //union = areabox1 + areabox2 - intersect;
   const areaBox1 = (box1.x_max - box1.x_min) * (box1.y_max - box1.y_min);
   const areaBox2 = (box2.x_max - box2.x_min) * (box2.y_max - box2.y_min);
   const union = areaBox1 + areaBox2 - intersect;

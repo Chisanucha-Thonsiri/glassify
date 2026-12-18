@@ -9,7 +9,6 @@ import "../App.css";
 
 function RealtimeResult({ session, drawModeFrame, setDrawModeFrame }) {
   const realtimeRef = useRef(null);
-  //const canvasRef = useRef(null);
   const [detResult, setDetResult] = useState([]);
   const inProcess = useRef(false);
   const [activeOverlay, setActiveOverlay] = useState(null);
@@ -85,7 +84,6 @@ function RealtimeResult({ session, drawModeFrame, setDrawModeFrame }) {
     }
     inProcess.current = true;
     try {
-      //Note: This id canvas for 640 * 640 but invisible. Used to feed into model
       const aiCanvas = document.createElement("canvas");
       aiCanvas.width = 640;
       aiCanvas.height = 640;
@@ -102,9 +100,6 @@ function RealtimeResult({ session, drawModeFrame, setDrawModeFrame }) {
       aiCtx.fillStyle = "black";
       aiCtx.fillRect(0, 0, targetSize, targetSize);
       aiCtx.drawImage(image, padX, padY, newW, newH);
-
-      //Note: This section is for normalization (Reminder: Attention needed) <!>
-
       const imagePixelData = aiCtx.getImageData(0, 0, 640, 640).data;
       const float32Data = new Float32Array(3 * 640 * 640);
 
@@ -167,9 +162,6 @@ function RealtimeResult({ session, drawModeFrame, setDrawModeFrame }) {
             prob: max_prob,
             class_id: class_id,
           });
-
-          //displayCtx.strokeRect(x_min, y_min, box_w, box_h);
-          //displayCtx.fillText(`Class ${class_id} (${(max_prob * 100).toFixed(1)}%)`, x_min, y_min - 5);
         }
       }
       const finalDetections = nms(rawDetections, 0.45);
@@ -183,12 +175,6 @@ function RealtimeResult({ session, drawModeFrame, setDrawModeFrame }) {
         frameCount.current = 0;
         lastFpsTime.current = now;
       }
-
-      //Old Canvas Method (for emergency)
-      /*finalDetections.forEach(det => {
-          displayCtx.strokeRect(det.x_min, det.y_min, det.w, det.h);
-          displayCtx.fillText(`Class ${det.class_id} (${(det.prob * 100).toFixed(1)}%)`, det.x_min, det.y_min - 5);
-      });*/
     } catch (error) {
       console.error(error);
     } finally {
@@ -241,16 +227,6 @@ function RealtimeResult({ session, drawModeFrame, setDrawModeFrame }) {
             muted
             className="responsive-video"
           />
-
-          {/*<canvas 
-                        ref={canvasRef} 
-                        style={{ 
-                        position: 'absolute', 
-                        top: 0, 
-                        left: 0 
-                        }} 
-                    /> */}
-
           {detResult.map((det, index) => (
             <DetectionFrame
               key={index}
@@ -278,9 +254,8 @@ function calIOU(box1, box2) {
   const yA = Math.max(box1.y_min, box2.y_min);
   const xB = Math.min(box1.x_max, box2.x_max);
   const yB = Math.min(box1.y_max, box2.y_max);
-
+  
   const intersect = Math.max(0, xB - xA) * Math.max(0, yB - yA);
-  //union = areabox1 + areabox2 - intersect;
   const areaBox1 = (box1.x_max - box1.x_min) * (box1.y_max - box1.y_min);
   const areaBox2 = (box2.x_max - box2.x_min) * (box2.y_max - box2.y_min);
   const union = areaBox1 + areaBox2 - intersect;
