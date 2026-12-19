@@ -1,16 +1,175 @@
-# React + Vite
+# Glassify
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+เว็บแอปพลิเคชันตรวจจับวัตถุและให้ความรู้เกี่ยวกับอุปกรณ์เครื่องแก้วในห้องปฏิบัติการเคมี โดยใช้อัลกอริทึมการเรียนรู้เชิงลึก  
+Object Detection and Educational Web Application for Chemistry Glassware Laboratory Equipment using Deep Learning Algorithm.
 
-Currently, two official plugins are available:
+- **รหัสโครงงาน:** 68-2_60_wjr-r1
+- **รายวิชา:** คพ.403 โครงงานพิเศษ 2 ภาคการศึกษาที่ 1/2569 ภาควิชาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยธรรมศาสตร์
+- **ผู้จัดทำ:** นาย ชิษณุชา ทนศิริ (6609681330)
+- **อาจารย์ที่ปรึกษา:** ผศ. ดร. วิรัตน์ จารีวงศ์ไพบูลย์
+- **ลิงก์ใช้งานจริง (Demo):** [คลิกเพื่อทดลองใช้งาน](https://glassify-beryl.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ภาพรวมโครงงาน
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Glassify เป็นเว็บแอปพลิเคชันสำหรับตรวจจับและจำแนกเครื่องแก้วในห้องปฏิบัติการเคมี 5 ชนิด ได้แก่
 
-## Expanding the ESLint configuration
+- **Beaker** (บีกเกอร์)
+- **Erlenmeyer Flask** (ขวดรูปชมพู่)
+- **Measuring Cylinder** (กระบอกตวง)
+- **Test Tube** (หลอดทดลอง)
+- **Volumetric Flask** (ขวดวัดปริมาตร)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+ระบบประมวลผลโมเดล YOLOv8 ที่แปลงเป็นไฟล์ .onnx บนฝั่งเบราว์เซอร์ของผู้ใช้งานโดยตรงผ่าน onnxruntime-web จึงไม่จำเป็นต้องตั้งค่าเซิร์ฟเวอร์ Backend หรือการ์ดจอแยก รองรับทั้งการอัปโหลดรูปภาพและการตรวจจับแบบเรียลไทม์ผ่านกล้อง พร้อมหน้าต่างแสดงรายละเอียด วิธีการใช้งาน และข้อควรระวังของเครื่องแก้วแต่ละชนิด
+
+
+---
+
+## เทคโนโลยีที่ใช้
+
+### เว็บแอปพลิเคชัน (อยู่ใน Repository นี้)
+- **ภาษา:** JavaScript, HTML, CSS
+- **Frontend Framework และ Build Tool:** React `19.3.0`, Vite `8.3.2`
+- **การประมวลผลโมเดลบนเว็บ:** ONNX Runtime Web (`onnxruntime-web` `1.30.0`) ร่วมกับไฟล์โมเดล `public/model/glassify_V4n-AfterAUG.onnx`
+- **การจัดการโค้ดและเผยแพร่ระบบ:** GitHub, Vercel
+
+### การเตรียมข้อมูลและพัฒนาแบบจำลอง (ใช้สร้างไฟล์โมเดล `.onnx`)
+- **ภาษาและแพลตฟอร์ม:** Python, Google Colab (GPU T4)
+- **การจัดการชุดข้อมูล:** Roboflow
+- **การฝึกสอนและแปลงโมเดล:** Ultralytics (YOLOv8), PyTorch, ONNX
+
+### เครื่องมือออกแบบและพัฒนา
+- **ออกแบบ UI:** Figma
+- **แก้ไขและทดสอบโค้ด:** Visual Studio Code (VS Code)
+
+---
+
+## โครงสร้างโฟลเดอร์
+
+```text
+2569-1-cs403-final-submission-68-2_60_wjr-r1/
+├── .git-blame-ignore-revs
+├── .gitattributes
+├── .gitignore
+├── README.md                                  # คู่มือโครงงาน การติดตั้ง และการใช้งาน
+├── eslint.config.js                           # ค่าตั้ง ESLint
+├── index.html                                 # ไฟล์ HTML หลักสำหรับ Vite
+├── package-lock.json                          # ล็อกเวอร์ชันแพ็กเกจทั้งหมด
+├── package.json                               # รายชื่อ dependencies และคำสั่งสคริปต์
+├── vite.config.js                             # ค่าตั้ง Vite
+├── demo/
+│   └── 69-1_CS403_68-2_60_wjr-r1_demo_link.txt    # ลิงก์วิดีโอสาธิตการติดตั้งและใช้งาน
+├── final_reports/
+│   ├── 69-1_CS403_68-2_60_wjr-r1.pdf              # เล่มรายงานฉบับสมบูรณ์พร้อมลายเซ็น
+│   ├── 69-1_CS403_68-2_60_wjr-r1_abstract_th.txt  # บทคัดย่อภาษาไทย
+│   └── 69-1_CS403_68-2_60_wjr-r1_abstract_en.txt  # บทคัดย่อภาษาอังกฤษ
+├── public/
+│   ├── favicon.svg                            # ไอคอนเว็บไซต์
+│   └── model/
+│       └── glassify_V4n-AfterAUG.onnx         # ไฟล์โมเดล YOLOv8 ที่ใช้ตรวจจับบนเว็บ
+└── src/
+    ├── App.css
+    ├── App.jsx                                # คอมโพเนนต์หลักและจุดโหลดโมเดล ONNX
+    ├── index.css
+    ├── main.jsx                               # จุดเริ่มต้นการทำงานของแอป React
+    ├── assets/                                # ภาพประกอบเครื่องแก้ว (.webp) สำหรับหน้าข้อมูล
+    │   ├── Beaker.webp
+    │   ├── Erlenmeyer_Flask.webp
+    │   ├── Measuring_Cylinder.webp
+    │   ├── Test_Tube.webp
+    │   └── Volumetric_Flask.webp
+    ├── components/
+    │   ├── DetectionFrame.jsx                 # กรอบพื้นที่ตรวจจับ
+    │   ├── ImageResult.jsx                    # ส่วนแสดงผลโหมดอัปโหลดรูปภาพ
+    │   ├── InfoOverlay.css                    # สไตล์หน้าต่างข้อมูลเครื่องแก้ว
+    │   ├── InfoOverlay.jsx                    # หน้าต่างแสดงข้อมูลและข้อควรระวังเครื่องแก้ว
+    │   ├── RealtimeResult.jsx                 # ส่วนแสดงผลโหมดกล้องเรียลไทม์
+    │   └── SettingMenu.jsx                    # เมนูตั้งค่าการตรวจจับและการแสดงผล
+    └── data/
+        └── glasswares.js                      # ข้อมูลเครื่องแก้วทั้ง 5 ชนิดและสีไฮไลต์
+```     
+## ซอฟต์แวร์และสิ่งที่ต้องเตรียม
+
+- **Git** สำหรับดึงซอร์สโค้ดจาก Repository
+- **Node.js** เวอร์ชัน `24.21.1` ขึ้นไป พร้อม **npm** เวอร์ชัน `11.19.0`
+- **เว็บเบราว์เซอร์สมัยใหม่** เช่น Google Chrome หรือ Microsoft Edge
+- **กล้องเว็บแคม** (จำเป็นเฉพาะกรณีทดสอบโหมดตรวจจับแบบเรียลไทม์)
+
+หมายเหตุ: ไม่ต้องติดตั้ง Python หรือไลบรารีสำหรับฝึกสอนโมเดลเพิ่มเติม เนื่องจากแอปใช้งานไฟล์โมเดล `.onnx` ที่จัดเตรียมไว้ในโฟลเดอร์ `public/model/` โดยตรง สามารถเรียกใช้ได้ทันที
+
+---
+
+## วิธีติดตั้งและตั้งค่า
+
+1. Clone Repository ลงในเครื่อง
+   ```bash
+   git clone https://github.com/ComSciThammasatU-CSAR/2569-1-cs403-final-submission-68-2_60_wjr-r1.git
+   cd 2569-1-cs403-final-submission-68-2_60_wjr-r1
+   ```
+
+2. ติดตั้งแพ็กเกจทั้งหมดที่จำเป็น
+   ```bash
+   npm install
+   ```
+
+3. ตรวจสอบไฟล์โมเดลและการตั้งค่า
+   - ตรวจสอบว่ามีไฟล์ `public/model/glassify_V4n-AfterAUG.onnx` อยู่ครบ
+   - โปรแกรมนี้ **ไม่ต้องตั้งค่าไฟล์ `.env` หรือ API Key เพิ่มเติม**
+
+---
+
+## วิธีรันโปรแกรม
+
+### รันทดสอบบนเครื่อง (Development Mode)
+```bash
+npm run dev
+```
+เปิดเว็บเบราว์เซอร์ไปยัง URL ที่แสดงใน Terminal (ค่าเริ่มต้นของ Vite คือ `http://localhost:5173`)
+
+### Build สำหรับใช้งานจริง (ตัวเลือกเสริม)
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## วิธีใช้งาน
+
+### 1. รอดาวน์โหลดแบบจำลอง
+- เมื่อเริ่มต้นเปิดเว็บแอปพลิเคชันครั้งแรกจำเป็นต้องมีการโหลดแบบจำลองมาไว้ที่เครื่องปลายทางก่อนจึงจะสามารถใช้งานได้
+- เมื่อดาวน์โหลดสำเร็จเว็บแอปพลิเคชันจะพาเข้าสู่หน้าหลักของเว็บแอปพลิเคชัน (โหมดเริ่มต้นจะเป็นโหมดสำหรับอัปโหลดรูปภาพ)
+
+### 2. โหมดอัปโหลดรูปภาพ
+- คลิกที่ปุ่มอัปโหลดรูปภาพเพื่อทำการเลือกรูปภาพที่ต้องการ / ถ่ายภาพใหม่เพื่อส่งต่อให้แบบจำลอง
+- รอระบบประมวลผลและวาดกรอบระบุตำแหน่ง พร้อมชื่อชนิดเครื่องแก้วและค่าความมั่นใจ
+- สามารถกดปุ่มเปลี่ยนรูปภาพเพื่อเปลี่ยนไปใช้งานรูปภาพอื่นแทนได้
+
+### 3. โหมดตรวจจับแบบเรียลไทม์ผ่านกล้อง
+- สามารถเปลี่ยนโหมดได้จากสวิตช์ด้านบนโดยเลือกเป็นโหมด Real Time
+- กดอนุญาตสิทธิ์การใช้งานกล้อง (Allow Camera) บนเว็บเบราว์เซอร์
+- นำเครื่องแก้วเข้ามาอยู่ในระยะของกล้องและระบบจะระบุชนิดและแสดงผลกรอบตรวจจับวัตถุแบบต่อเนื่อง 
+
+### 4. เมนูตั้งค่าลักษณะกรอบแสดงผล
+- สามารถเลือกตั้งค่ากรอบแสดงผลให้อยู่ในลักษณะของกรอบหรือไอคอนแว่นขยายได้ตามต้องการ
+
+### 5. เปิดหน้าต่างข้อมูลเครื่องแก้ว
+- คลิกที่กรอบตรวจจับวัตถุเพื่อแสดงผลหน้าต่างข้อมูลเครื่องแก้ว
+- ระบบจะแสดงภาพประกอบ รายละเอียด วิธีการใช้งาน และข้อควรระวังของเครื่องแก้วชนิดที่เลือก
+- สามารถกดปุ่มกากบาท (x) เพื่อปิดหน้าต่างได้
+
+---
+
+## การแก้ไขปัญหาเบื้องต้น
+
+- **การโหลดโมเดลครั้งแรกใช้เวลานาน:** เบราว์เซอร์ต้องดาวน์โหลดและเตรียมไฟล์ `glassify_V4n-AfterAUG.onnx` กรุณารอสักครู่หรือรีเฟรชหน้าเว็บหากโหลดค้าง
+- **กล้องไม่แสดงภาพ:** ตรวจสอบสิทธิ์การเข้าถึงกล้องในตั้งค่าเบราว์เซอร์ ตรวจสอบว่าไม่มีโปรแกรมอื่นใช้งานกล้องค้างอยู่ และเปิดผ่าน `http://localhost` หรือ `https://`
+- **ติดตั้ง `npm install` ไม่ผ่าน:** ตรวจสอบเวอร์ชัน Node.js ด้วยคำสั่ง `node -v` ให้ตรงกับที่ระบุไว้ จากนั้นลองลบโฟลเดอร์ `node_modules` และรัน `npm install` ใหม่อีกครั้ง
+
+---
+
+## เอกสารและวิดีโอประกอบการส่งโครงงาน
+
+- **เล่มรายงานฉบับสมบูรณ์และบทคัดย่อ:** อยู่ในโฟลเดอร์ `final_reports/`
+- **ลิงก์วิดีโอสาธิตการติดตั้งและใช้งาน:** อยู่ในไฟล์ `demo/69-1_CS403_68-2_60_wjr-r1_demo_link.txt`
